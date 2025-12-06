@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Digital Detox Focus</title>
+    <meta name="description" content="Regain your focus and reduce screen time distractions.">
+    <meta name="theme-color" content="#0F172A">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icon/icon-192.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Dashboard View -->
+        <section id="dashboard" class="view active">
+            <header class="app-header">
+                <h1>Focus Flow</h1>
+                <p class="subtitle">Disconnect to Reconnect</p>
+            </header>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <span class="stat-label">Today's Focus</span>
+                    <span class="stat-value" id="daily-focus-time">0m</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Sessions</span>
+                    <span class="stat-value" id="daily-sessions">0</span>
+                </div>
+            </div>
+
+            <div class="timer-setup">
+                <label>Select Duration</label>
+                <div class="duration-selector">
+                    <button class="duration-btn" data-time="15">15m</button>
+                    <button class="duration-btn active" data-time="25">25m</button>
+                    <button class="duration-btn" data-time="45">45m</button>
+                    <button class="duration-btn" data-time="60">60m</button>
+                </div>
+            </div>
+
+            <button id="start-btn" class="primary-btn pulse-animation">Start Detox</button>
+        </section>
+
+        <!-- Active Session View -->
+        <section id="active-session" class="view hidden">
+            <div class="focus-ring-container">
+                <div class="focus-ring">
+                    <svg class="progress-ring" width="280" height="280">
+                        <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="12" fill="transparent" r="120" cx="140" cy="140"/>
+                        <circle class="progress-ring__circle" stroke="#A855F7" stroke-width="12" fill="transparent" r="120" cx="140" cy="140"/>
+                    </svg>
+                    <div class="timer-display">
+                        <span id="time-remaining">25:00</span>
+                        <span class="status-text">Creating Focus...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="warning-message">
+                <p>Don't leave the app!</p>
+                <small>Leaving will fail the session.</small>
+            </div>
+
+            <button id="give-up-btn" class="text-btn">Give Up</button>
+        </section>
+
+        <!-- Result View -->
+        <section id="result-view" class="view hidden">
+            <div class="result-content">
+                <h2 id="result-title">Session Complete!</h2>
+                <div id="result-icon" class="result-icon">🎉</div>
+                <p id="result-message">You stayed focused for 25 minutes.</p>
+                <button id="home-btn" class="primary-btn">Back to Home</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Audio for alerts -->
+    <audio id="alert-sound" src="" preload="auto"></audio>
+
+    <script src="./js/app.js"></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed', err));
+            });
+        }
+    </script>
+</body>
+</html>
