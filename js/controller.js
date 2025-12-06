@@ -1,0 +1,71 @@
+import { Model } from './model.js';
+import { View } from './view.js';
+
+class Controller {
+    constructor(model, view) {
+        this.model = model;
+        this.view = view;
+
+        // Initialize UI
+        this.view.renderStats(this.model.getStats());
+        this.view.renderTime(this.model.state.duration * 60);
+
+        // Bind Events
+        this.view.bindDurationSelect(this.handleDurationChange.bind(this));
+        this.view.bindStart(this.handleStart.bind(this));
+        this.view.bindGiveUp(this.handleGiveUp.bind(this));
+        this.view.bindHome(this.handleHome.bind(this));
+
+        // System Events
+        document.addEventListener('visibilitychange', this.handleVisibilityChange.bind(this));
+    }
+
+    handleDurationChange(minutes) {
+        this.model.setDuration(minutes);
+        this.view.renderTime(minutes * 60);
+    }
+
+    handleStart() {
+        this.view.switchView('activeSession');
+        // Small delay to ensure view transition doesn't look janky with immediate tick
+        this.view.renderTime(this.model.state.duration * 60);
+        
+        this.model.startTimer(
+            (timeLeft, progress) => {
+                this.view.renderTime(timeLeft);
+                this.view.renderProgress(progress);
+            }, 
+            (success) => {
+                this.handleSessionEnd(success);
+            }
+        );
+    }
+
+    handleGiveUp() {
+        this.model.stopTimer();
+        this.handleSessionEnd(false, "You gave up!");
+    }
+
+    handleSessionEnd(success, message) {
+        this.view.showResult(success, message, this.model.state.duration);
+        if(success) {
+             this.view.renderStats(this.model.getStats());
+        }
+    }
+
+    handleHome() {
+        this.view.switchView('dashboard');
+        // Reset timer display
+        this.view.renderTime(this.model.state.duration * 60);
+        this.view.renderProgress(0); // empty ring
+    }
+
+    handleVisibilityChange() {
+        if (this.model.state.isActive && document.hidden) {
+            this.model.stopTimer();
+            this.handleSessionEnd(false, "Distraction Detected!");
+        }
+    }
+}
+
+const app = new Controller(new Model(), new View());
