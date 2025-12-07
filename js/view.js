@@ -10,8 +10,13 @@ export class View {
                 time: document.getElementById('daily-focus-time'),
                 sessions: document.getElementById('daily-sessions')
             },
+            inputs: {
+                custom: document.getElementById('custom-minutes'),
+                increase: document.getElementById('increase-time'),
+                decrease: document.getElementById('decrease-time'),
+                presets: document.querySelectorAll('.preset-btn')
+            },
             buttons: {
-                duration: document.querySelectorAll('.duration-btn'),
                 start: document.getElementById('start-btn'),
                 giveUp: document.getElementById('give-up-btn'),
                 home: document.getElementById('home-btn')
@@ -37,12 +42,35 @@ export class View {
         this.elements.timer.ring.style.strokeDashoffset = 0;
     }
 
-    bindDurationSelect(handler) {
-        this.elements.buttons.duration.forEach(btn => {
+    bindCustomInput(handler) {
+        this.elements.inputs.custom.addEventListener('change', (e) => {
+            let val = parseInt(e.target.value);
+            if (val < 1) val = 1;
+            if (val > 180) val = 180;
+            e.target.value = val;
+            handler(val);
+        });
+
+        this.elements.inputs.increase.addEventListener('click', () => {
+            let val = parseInt(this.elements.inputs.custom.value) + 5;
+            if (val > 180) val = 180;
+            this.elements.inputs.custom.value = val;
+            handler(val);
+        });
+
+        this.elements.inputs.decrease.addEventListener('click', () => {
+            let val = parseInt(this.elements.inputs.custom.value) - 5;
+            if (val < 1) val = 1;
+            this.elements.inputs.custom.value = val;
+            handler(val);
+        });
+    }
+
+    bindPresets(handler) {
+        this.elements.inputs.presets.forEach(btn => {
             btn.addEventListener('click', (e) => {
-                this.elements.buttons.duration.forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active');
                 const minutes = parseInt(e.target.dataset.time);
+                this.elements.inputs.custom.value = minutes;
                 handler(minutes);
             });
         });
@@ -77,28 +105,36 @@ export class View {
     }
 
     switchView(viewName) {
+        // Prevent overlapping transitions from hiding the wrong thing
+        const target = this.elements.views[viewName];
+        
         Object.values(this.elements.views).forEach(el => {
+            if (el === target) return; // Don't hide the new target
             el.classList.remove('active');
-            el.classList.add('hidden');
-            setTimeout(() => el.classList.remove('hidden'), 310);
+            setTimeout(() => {
+                if (!el.classList.contains('active')) {
+                    el.classList.add('hidden');
+                }
+            }, 310);
         });
 
-        const target = this.elements.views[viewName];
         target.classList.remove('hidden');
-        requestAnimationFrame(() => target.classList.add('active'));
+        // Force reflow
+        void target.offsetWidth; 
+        target.classList.add('active');
     }
 
     showResult(success, message, duration) {
         if (success) {
-            this.elements.result.title.textContent = "Well Done!";
+            this.elements.result.title.textContent = "Flow Complete";
             this.elements.result.icon.textContent = "🎉";
-            this.elements.result.message.textContent = `You focused for ${duration} minutes.`;
-            this.elements.result.title.style.color = "var(--success-color)";
+            this.elements.result.message.textContent = `You stayed in flow for ${duration} minutes.`;
+            this.elements.result.title.style.color = "var(--gradient-3)";
         } else {
-            this.elements.result.title.textContent = "Session Failed";
-            this.elements.result.icon.textContent = "⚠️";
+            this.elements.result.title.textContent = "Flow Broken";
+            this.elements.result.icon.textContent = "💔";
             this.elements.result.message.textContent = message;
-            this.elements.result.title.style.color = "var(--danger-color)";
+            this.elements.result.title.style.color = "#ef4444";
         }
         this.switchView('result');
     }

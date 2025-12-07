@@ -10,6 +10,7 @@
     <!-- PWA Manifest -->
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./icon/icon-192.png">
+    <link rel="icon" type="image/png" href="./icon/icon-192.png">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,38 +22,55 @@
 <body>
     <div id="app">
         <!-- Dashboard View -->
-        <section id="dashboard" class="view active">
+        <!-- Background Elements -->
+        <div class="bg-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
+        <!-- Dashboard View -->
+        <section id="dashboard" class="view active glass-panel">
             <header class="app-header">
                 <h1>Focus Flow</h1>
-                <p class="subtitle">Disconnect to Reconnect</p>
+                <p class="subtitle">Design Your Workflow</p>
             </header>
 
             <div class="stats-container">
                 <div class="stat-card">
-                    <span class="stat-label">Today's Focus</span>
                     <span class="stat-value" id="daily-focus-time">0m</span>
+                    <span class="stat-label">Focus Today</span>
                 </div>
                 <div class="stat-card">
-                    <span class="stat-label">Sessions</span>
                     <span class="stat-value" id="daily-sessions">0</span>
+                    <span class="stat-label">Sessions</span>
                 </div>
             </div>
 
             <div class="timer-setup">
-                <label>Select Duration</label>
-                <div class="duration-selector">
-                    <button class="duration-btn" data-time="15">15m</button>
-                    <button class="duration-btn active" data-time="25">25m</button>
-                    <button class="duration-btn" data-time="45">45m</button>
-                    <button class="duration-btn" data-time="60">60m</button>
+                <label>Set Duration (minutes)</label>
+                
+                <div class="custom-input-container">
+                    <button class="adjust-btn" id="decrease-time">-</button>
+                    <input type="number" id="custom-minutes" value="25" min="1" max="180">
+                    <button class="adjust-btn" id="increase-time">+</button>
+                </div>
+
+                <div class="duration-presets">
+                    <button class="preset-btn" data-time="15">15m</button>
+                    <button class="preset-btn" data-time="25">25m</button>
+                    <button class="preset-btn" data-time="45">45m</button>
+                    <button class="preset-btn" data-time="60">60m</button>
                 </div>
             </div>
 
-            <button id="start-btn" class="primary-btn pulse-animation">Start Detox</button>
+            <button id="start-btn" class="primary-btn glow-effect">
+                <span class="btn-content">Start Flow</span>
+            </button>
         </section>
 
         <!-- Active Session View -->
-        <section id="active-session" class="view hidden">
+        <section id="active-session" class="view hidden glass-panel">
             <div class="focus-ring-container">
                 <div class="focus-ring">
                     <svg class="progress-ring" width="280" height="280">
@@ -68,14 +86,14 @@
             
             <div class="warning-message">
                 <p>Don't leave the app!</p>
-                <small>Leaving will fail the session.</small>
+                <small>Keeping focus...</small>
             </div>
 
-            <button id="give-up-btn" class="text-btn">Give Up</button>
+            <button id="give-up-btn" class="text-btn">End Session</button>
         </section>
 
         <!-- Result View -->
-        <section id="result-view" class="view hidden">
+        <section id="result-view" class="view hidden glass-panel">
             <div class="result-content">
                 <h2 id="result-title">Session Complete!</h2>
                 <div id="result-icon" class="result-icon">🎉</div>

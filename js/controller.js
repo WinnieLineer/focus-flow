@@ -8,10 +8,13 @@ class Controller {
 
         // Initialize UI
         this.view.renderStats(this.model.getStats());
+        // Set initial custom input value matches model default
+        this.view.elements.inputs.custom.value = this.model.state.duration;
         this.view.renderTime(this.model.state.duration * 60);
 
         // Bind Events
-        this.view.bindDurationSelect(this.handleDurationChange.bind(this));
+        this.view.bindCustomInput(this.handleDurationChange.bind(this));
+        this.view.bindPresets(this.handleDurationChange.bind(this));
         this.view.bindStart(this.handleStart.bind(this));
         this.view.bindGiveUp(this.handleGiveUp.bind(this));
         this.view.bindHome(this.handleHome.bind(this));
