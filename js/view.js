@@ -14,7 +14,11 @@ export class View {
                 custom: document.getElementById('custom-minutes'),
                 increase: document.getElementById('increase-time'),
                 decrease: document.getElementById('decrease-time'),
-                presets: document.querySelectorAll('.preset-btn')
+                presets: document.querySelectorAll('.preset-btn'),
+                music: document.getElementById('music-toggle')
+            },
+            audio: {
+                music: document.getElementById('focus-music')
             },
             buttons: {
                 start: document.getElementById('start-btn'),
@@ -74,6 +78,26 @@ export class View {
                 handler(minutes);
             });
         });
+    }
+
+    bindMusicToggle(handler) {
+        this.elements.inputs.music.addEventListener('change', (e) => {
+            handler(e.target.checked);
+        });
+    }
+
+    updateMusicToggle(isEnabled) {
+        this.elements.inputs.music.checked = isEnabled;
+    }
+
+    playMusic() {
+        this.elements.audio.music.currentTime = 0;
+        this.elements.audio.music.play().catch(e => console.log("Audio play failed (user interaction needed first?)", e));
+    }
+
+    stopMusic() {
+        this.elements.audio.music.pause();
+        this.elements.audio.music.currentTime = 0;
     }
 
     bindStart(handler) {

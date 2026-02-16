@@ -332,6 +332,7 @@ h1 {
     display: block;
 }
 
+
 /* --- Result View --- */
 .result-content {
     text-align: center;
@@ -355,4 +356,89 @@ h1 {
     transition: opacity 0.2s;
 }
 .text-btn:hover { opacity: 1; }
+
+
+/* --- Notification & Warnings --- */
+.warning-message p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ef4444;
+    margin-bottom: 4px;
+}
+
+.sub-warning {
+    font-size: 0.9rem !important;
+    color: var(--text-secondary) !important;
+    font-weight: 400 !important;
+    margin-bottom: 12px !important;
+}
+
+/* --- Settings & Toggles --- */
+.settings-container {
+    width: 100%;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    width: 100%;
+}
+
+.switch-label {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* The switch - the box around the slider */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+}
+
+.switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+/* Checked State */
+input:checked + .slider {
+    background-color: var(--gradient-1);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
 
